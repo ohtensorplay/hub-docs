@@ -20,8 +20,9 @@ mega jobs inspect JOB_ID
 ```
 
 For a private interactive shell, add `--ssh` to a long-running detached Job
-and use `mega jobs ssh JOB_ID` once it is running. Register the client key with
-`mega auth keys add` first; no public Job port is opened.
+and use `mega jobs ssh JOB_ID` once it is running. The session uses your MEGA
+token over the Hub's HTTPS API; no client key or local proxy is needed, and no
+public Job port is opened.
 
 Jobs require the `jobs:run` scope and enough prepaid compute credit when the
 selected runtime is metered. See [Jobs](/docs/hub/jobs).

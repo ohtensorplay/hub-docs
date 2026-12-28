@@ -73,13 +73,13 @@ final = client.wait_for_job(job.id, timeout=900)
 ```
 
 Jobs support dispatch, logs, cancellation, labels, schedules, mounted
-repositories or Buckets, and opt-in private SSH according to the current
-service contract. `fetch_job_metrics` streams CPU, memory, and network samples
-for a running Job. Create a long-running Job with `ssh=True`; while it is
-`RUNNING`, `job.status.ssh_url` is populated and the CLI can connect with
-`mega jobs ssh JOB_ID`. The connection requires a registered account SSH key,
-write ownership of the Job, and the authenticated SSH URL returned for that
-Job. MEGA does not provide Hugging Face's free-form Job `name` field.
+repositories or Buckets, and opt-in private shell access according to the
+current service contract. `fetch_job_metrics` streams CPU, memory, and network
+samples for a running Job. Create a long-running Job with `ssh=True`; while it
+is `RUNNING`, the CLI can open a shell with `mega jobs ssh JOB_ID`. The session
+is authorized with your MEGA token over the Hub's HTTPS API and requires write
+ownership of the Job; no registered SSH key, local proxy, or public Job port is
+needed. MEGA does not provide Hugging Face's free-form Job `name` field.
 
 See [Jobs](/docs/hub/jobs), [Job Configuration](/docs/hub/jobs-configuration),
 and [Storage Buckets](/docs/hub/storage-buckets) for current limits and volume

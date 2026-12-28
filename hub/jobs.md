@@ -30,7 +30,7 @@ All four surfaces use the same owner, state, timeout, and capability contract de
 | Ownership | Personal namespace or an organization administered by the caller |
 | Output | Retained logs plus a live CPU, memory, and network metrics stream |
 | Mounts | Read-only model, dataset, or Space mounts; Bucket mounts may be read-write |
-| Private access | Opt-in SSH for a `RUNNING` Job through its authenticated SSH URL |
+| Private access | Opt-in shell access for a `RUNNING` Job over the authenticated Hub HTTPS API |
 | Not enabled | GPU, TPU, Space images, and exposed ports |
 
 Use `mega jobs hardware` or `GET /api/jobs/hardware` as the runtime source of truth. Unsupported capabilities return `422` instead of being silently ignored.
@@ -99,20 +99,20 @@ and detach have the same contract as `mega jobs run`.
 
 ## Private Job SSH
 
-For interactive debugging, opt in when creating a long-running Job. SSH is
-private: register an account key first, wait for the Job to reach `RUNNING`,
-then connect with the authenticated SSH URL returned for that Job. No Job
-container port is exposed.
+For interactive debugging, opt in when creating a long-running Job. Shell
+access is private: wait for the Job to reach `RUNNING`, then connect with
+`mega jobs ssh`. No Job container port is exposed, and no local SSH client,
+proxy, or account SSH key is needed — the session is authenticated by your
+MEGA token over the Hub's HTTPS API.
 
 ```bash
-mega auth keys add ~/.ssh/id_ed25519.pub --name laptop
 mega jobs run --ssh --detach python:3.12-slim sleep 3600
 mega jobs ssh JOB_ID
 ```
 
 `mega jobs ssh JOB_ID COMMAND...` runs one command instead of an interactive
-shell. It requires the key owner to own the Job and is unavailable after the
-Job leaves `RUNNING`. The API returns `status.sshUrl` only for that state.
+shell. It requires ownership of the Job and is unavailable after the Job
+leaves `RUNNING`. Use `--dry-run` to print the HTTP calls without connecting.
 
 ## Run options
 
